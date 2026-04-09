@@ -42,31 +42,4 @@ const read = async (boardIdx) => {
   return data
 }
 
-const update = async (boardIdx, req) => {
-  let data = {}
-  console.log(boardIdx, req)
-  await api
-    .put(`/board/update/${boardIdx}`, req)
-    .then((res) => {
-      data = res.data
-    })
-    .catch((error) => {
-      data = error.data
-    })
-  return data
-}
-
-const boardDelete = async (boardIdx) => {
-  let data = {}
-  await api
-    .delete(`/board/delete/${boardIdx}`)
-    .then((res) => {
-      data = res.data
-    })
-    .catch((error) => {
-      data = error.data
-    })
-  return data
-}
-
-export default { reg, list, read, update, boardDelete }
+export default { reg, list, read }

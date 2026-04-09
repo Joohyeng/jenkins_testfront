@@ -2,9 +2,12 @@ import axios from 'axios'
 
 axios.defaults.withCredentials = true
 
+// Dev server proxies /api to localhost:8080.
+// In Kubernetes, nginx proxies /api to the backend Service.
+const apiBaseURL = import.meta.env.VITE_API_BASE_URL ?? '/api'
+
 const api = axios.create({
-  baseURL: 'http://localhost:8080',
-  // baseURL: '/api',
+  baseURL: apiBaseURL,
   timeout: 5000,
 })
 
